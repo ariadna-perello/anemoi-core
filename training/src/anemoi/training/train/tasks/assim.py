@@ -248,7 +248,7 @@ class GraphAssim(BaseGraphModule):
             L_obs = self.loss['increments'](y_pred_obs['increments'][0].unsqueeze(0), y_obs['increments'][0].unsqueeze(0), grid_shard_slice=grid_shard_slice, group=self.model_comm_group)
             L_not_obs = self.loss['increments'](y_pred_not_obs['increments'][0].unsqueeze(0), y_not_obs['increments'][0].unsqueeze(0), grid_shard_slice=grid_shard_slice, group=self.model_comm_group)
             L_tot = self.loss['increments'](y_pred['increments'][0].unsqueeze(0), y['increments'][0].unsqueeze(0), grid_shard_slice=grid_shard_slice, group=self.model_comm_group)
-            print("Loss totale bien reconstruite:", torch.isclose(L_tot,L_obs + L_not_obs))
+            print("Loss totale bien reconstruite:", torch.isclose(L_tot,L_obs+L_not_obs))
             print("L_obs=", L_obs, "L_not_obs=", L_not_obs, "L_tot=", L_tot)
 
             L_tot_2 = metrics_obs['increments_mse_loss/2'] * norm_coef_obs + metrics_not_obs['increments_mse_loss/3'] * norm_coef_not_obs
