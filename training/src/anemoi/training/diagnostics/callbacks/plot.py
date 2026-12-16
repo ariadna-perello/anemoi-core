@@ -1416,6 +1416,8 @@ class PlotSample(BasePlotAdditionalMetrics):
            
             local_rank = pl_module.local_rank
 
+            print("FOCUS MASK:", self.focus_mask)
+
             # Apply spatial mask
             latlons, data, output_tensor = self.focus_mask.apply(
                 pl_module.model.model._graph_data,
@@ -1527,7 +1529,7 @@ class PlotSpectrum(BasePlotAdditionalMetrics):
         local_rank = pl_module.local_rank
         for dataset_name in dataset_names:
             data, output_tensor = self.process(pl_module, dataset_name, outputs, batch)
-
+        
             # Apply spatial mask
             latlons, data, output_tensor = self.focus_mask.apply(
                 pl_module.model.model._graph_data,
@@ -1535,9 +1537,6 @@ class PlotSpectrum(BasePlotAdditionalMetrics):
                 data,
                 output_tensor,
             )
-
-        for dataset_name in dataset_names:
-            data, output_tensor = self.process(pl_module, dataset_name, outputs, batch)
 
             # Build dictionary of indices and parameters to be plotted
             diagnostics = (
