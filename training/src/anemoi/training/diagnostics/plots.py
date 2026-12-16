@@ -775,9 +775,7 @@ def plot_flat_sample(
         if obs_mask is not None: 
             truth_obs = truth.copy()
             pred_obs = pred.copy()
-            truth_obs[~obs_mask] = 0
-            pred_obs[~obs_mask] = 0
-            mse_obs = ((truth_obs-pred_obs)**2).mean()
+            mse_obs = np.nanmean((truth[obs_mask] - pred[obs_mask]) ** 2)
             ax[2].text(0.5, -0.02, f"MSE={mse} \nMSE_obs={mse_obs} \ncor(pred,target)={cor}",transform=ax[2].transAxes, ha='center', va='top')
         else: 
             ax[2].text(0.5, -0.02, f"MSE={mse} \ncor(pred,target)={cor}",transform=ax[2].transAxes, ha='center', va='top')
